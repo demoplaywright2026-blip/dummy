@@ -62,7 +62,7 @@ jobs:
       - name: Build and test with Maven
         run: mvn -B clean verify
 
-      # Step 4 (optional): Upload the built JAR so it can be downloaded from the run summary
+     # Step 4 (optional): Upload the built JAR so it can be downloaded from the run summary
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
