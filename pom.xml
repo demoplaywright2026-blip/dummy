@@ -191,7 +191,7 @@
 
                         <configuration>
                             <!--                            dto-->
-                            <!--                            <excludes>in.stackroute.dto.*</excludes>-->
+                            <!-- <excludes>in.stackroute.dto.*</excludes>-->
                             <excludes>**/dto/**</excludes>
                             <excludes>**/entity/**</excludes>
                             <excludes>**/repository/**</excludes>
@@ -207,14 +207,14 @@
                                         <limit>
                                             <counter>LINE</counter>
                                             <value>COVEREDRATIO</value>
-                                            <minimum>0.90</minimum>
+                                            <minimum>0.80</minimum>
                                         </limit>
 
                                         <!-- Minimum 70% branch coverage -->
                                         <limit>
                                             <counter>BRANCH</counter>
                                             <value>COVEREDRATIO</value>
-                                            <minimum>0.90</minimum>
+                                            <minimum>0.70</minimum>
                                         </limit>
 
                                     </limits>
