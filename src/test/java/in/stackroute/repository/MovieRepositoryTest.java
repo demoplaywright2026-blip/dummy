@@ -1,6 +1,7 @@
 package in.stackroute.repository;
 
 import in.stackroute.entity.Movie;
+import in.stackroute.exception.MovieNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -11,10 +12,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * @DataJpaTest loads only the JPA slice against an embedded H2 database
@@ -88,6 +86,32 @@ class MovieRepositoryTest {
         assertTrue(movies.stream().anyMatch(m -> m.getTitle().equals("Inception")));
         assertTrue(movies.stream().anyMatch(m -> m.getTitle().equals("Interstellar")));
     }
+
+
+    @Test
+    @DisplayName("getMoviesByTitle returns every movie for a matching genre")
+    void getMoviesByTitle_shouldReturnMatchingMovie() {
+        // getMoviesByGenre returns List<Movie>, not Optional<Movie> - the old test
+        // assigned it to Optional<Movie>, which does not compile.
+        Optional<Movie> movies =  movieRepository.findByTitle("Inception");
+
+
+        assertTrue(movies.isPresent());
+        assertEquals("Inception",movies.get().getTitle());
+    }
+
+    @Test
+    @DisplayName("getMoviesByTitle returns every movie for a matching genre")
+    void getMoviesByTitle_shouldReturnEmptyWhenTitleDoesNotexists() {
+        // getMoviesByGenre returns List<Movie>, not Optional<Movie> - the old test
+        // assigned it to Optional<Movie>, which does not compile.
+        Optional<Movie> movies =  movieRepository.findByTitle("batman");
+
+
+        assertTrue(movies.isEmpty());
+
+    }
+
 
     @Test
     @DisplayName("getMoviesByGenre returns an empty list when no movie matches")
