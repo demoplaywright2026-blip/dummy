@@ -38,6 +38,8 @@ public interface MovieService {
     public MovieResponseDTO updateMovie(Long movieId,MovieRequestDTO movieToUpdate)  throws MovieNotFoundException;
     public void deleteMovie(Long movieId)  throws MovieNotFoundException;
 
+    public MovieResponseDTO getMovieByTitle(String title)  throws MovieNotFoundException;
+
 
 
 

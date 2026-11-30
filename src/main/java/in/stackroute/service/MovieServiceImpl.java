@@ -116,4 +116,11 @@ public class MovieServiceImpl implements  MovieService {
 
 
     }
+
+    @Override
+    public MovieResponseDTO getMovieByTitle(String title) throws MovieNotFoundException {
+
+        Movie movie=movieRepository.findByTitle(title).orElseThrow(() -> new MovieNotFoundException(String.format("Movie '%s' does not exists", title)));
+        return MovieMapper.entityToDTO(movie);
+    }
 }
